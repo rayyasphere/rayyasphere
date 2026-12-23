@@ -106,6 +106,15 @@
       text-transform: uppercase;
       margin-bottom: 14px;
     }
+    .hero-logo {
+      display: block;
+      width: clamp(190px, 34vw, 390px);
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 14px;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));
+    }
     h1 {
       font-size: clamp(2.1rem, 5vw, 3.6rem);
       line-height: 1.12;
@@ -288,6 +297,12 @@
     />
     <div class="hero-overlay">
       <span class="eyebrow">Debut Release • The Shane — "Remember When We"</span>
+      <img
+        id="hero-logo-img"
+        class="hero-logo"
+        src="logo-the-shane.jpg"
+        alt="The Shane"
+      />
       <h1>Everything begins with the music.</h1>
       <p class="hero-sub">
         Rayya Sphere is an indie music label. Everything begins with the music. We are gathering Founder 100—100 permanent partners—to bring our debut single “Remember When We” from demo to full human-vocal global release.
@@ -411,7 +426,7 @@
   </footer>
 
   <script>
-    // Try common image filenames/extensions if the-shane.jpg is named slightly differently
+    // Auto-fallback for hero photo
     (function setupHeroFallback() {
       const img = document.getElementById("hero-img");
       const candidates = [
@@ -430,6 +445,26 @@
           img.src = candidates[idx++];
         } else {
           img.style.display = "none";
+        }
+      });
+    })();
+
+    // Auto-fallback for The Shane logo
+    (function setupLogoFallback() {
+      const logo = document.getElementById("hero-logo-img");
+      const candidates = [
+        "logo-the-shane.jpg",
+        "logo-the-shane.png",
+        "logo-the-shane.jpeg",
+        "Logo The Shane 3.jpg",
+        "Logo-The-Shane.jpg"
+      ];
+      let idx = 1;
+      logo.addEventListener("error", () => {
+        if (idx < candidates.length) {
+          logo.src = candidates[idx++];
+        } else {
+          logo.style.display = "none";
         }
       });
     })();
