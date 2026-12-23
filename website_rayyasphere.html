@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAYYA — Building Timeless Music. Together. | Founder 100</title>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #121212;
+      --bg-card: #1A1A1A;
+      --bg-elevated: #22201E;
+      --text: #EFEAE1;
+      --text-muted: #A9A296;
+      --accent: #C79A5B;
+      --accent-hover: #DAB074;
+      --border: #2E2B27;
+      --success: #7A9E7E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      font-size: 15.5px;
+      background-image: radial-gradient(rgba(199, 154, 91, 0.04) 1px, transparent 0);
+      background-size: 28px 28px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle analog 35mm film grain overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 200;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(18, 18, 18, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text);
+    }
+    .brand span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.88rem;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid var(--accent);
+      text-align: center;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #121212;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #121212;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 96px 0 76px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.2vw, 4.2rem);
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+    .hero p.lead {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .badge-row {
+      margin-top: 38px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .badge {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header {
+      margin-bottom: 42px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      margin-bottom: 10px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    /* ROADMAP */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 820px) {
+      .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .roadmap-grid { grid-template-columns: 1fr; }
+    }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+    }
+    .step-card.active {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+    }
+    .step-num {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .status-pill {
+      font-size: 0.68rem;
+      padding: 2px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .status-pill.done {
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .status-pill.current {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .step-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* MILESTONE BOX */
+    .milestone-box {
+      margin-top: 30px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 26px;
+    }
+    .milestone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #2A2723;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 8%;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+    }
+
+    /* TWO COLUMN STORY */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .prose p {
+      margin-bottom: 16px;
+      color: #DDD6CB;
+    }
+    .lyric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      padding: 28px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .lyric-label {
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin: 16px 0 6px;
+      display: block;
+    }
+    .lyric-label:first-child { margin-top: 0; }
+
+    /* BENEFITS GRID */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 720px) {
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+    .benefit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 26px;
+    }
+    .benefit-card.highlight {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+    }
+    .benefit-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .benefit-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+    .legal-note {
+      margin-top: 22px;
+      padding: 18px 22px;
+      background: #171614;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ONE-TIME CONTRIBUTION */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .tiers-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .tiers-grid { grid-template-columns: 1fr; }
+    }
+    .tier-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tier-card.featured {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+    }
+    .tier-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--accent);
+      margin: 6px 0 4px;
+    }
+    .tier-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .tier-card ul {
+      list-style: none;
+      margin: 12px 0 0;
+      font-size: 0.88rem;
+      color: #D6CFC3;
+    }
+    .tier-card li {
+      margin-bottom: 8px;
+      padding-left: 16px;
+      position: relative;
+    }
+    .tier-card li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+    }
+
+    /* WALL OF FOUNDERS */
+    .wall-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      margin-top: 24px;
+    }
+    @media (max-width: 900px) {
+      .wall-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .wall-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .slot {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .slot:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .slot.reserved {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+      color: var(--text);
+      cursor: default;
+    }
+    .slot-num {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    /* LOUNGE */
+    .lounge-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 40px;
+    }
+    @media (max-width: 720px) {
+      .lounge-box { grid-template-columns: 1fr; }
+    }
+    .lounge-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* FORM */
+    form.join-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 32px;
+      max-width: 720px;
+    }
+    .form-group { margin-bottom: 18px; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background: #121212;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 52px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- 1. STICKY NAVIGATION BAR -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">RAYYA<span>.</span></a>
+      <div class="nav-links">
+        <a href="#roadmap">Roadmap</a>
+        <a href="#story">The Story</a>
+        <a href="#benefits">Founder Benefits</a>
+        <a href="#contribute">One-Time Pledge</a>
+        <a href="#founders">Founder 100</a>
+        <a href="#join">Join</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. HERO SECTION -->
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">The Shane &bull; The Founding Manifesto</span>
+      <h1>Building Timeless Music.<br>Together.</h1>
+      <p class="lead">
+        Everything begins with the music. We are gathering <strong>Founder 100</strong>&mdash;100 permanent partners&mdash;to bring our debut single <strong>&ldquo;Remember When We&rdquo;</strong> from demo to full human-vocal global release.
+      </p>
+      <div class="hero-actions">
+        <a href="#join" class="btn btn-primary">Claim a Founder 100 Spot</a>
+        <a href="#roadmap" class="btn btn-outline">View Release Roadmap</a>
+      </div>
+      <div class="badge-row">
+        <span class="badge">100% Human-Written Composition &amp; Lyrics</span>
+        <span class="badge">ASCAP USA Registered &amp; Licensed</span>
+        <span class="badge">One-Time Goal &bull; No Monthly Fees</span>
+        <span class="badge">50% Net TuneCore Royalty Share until Dec 31, 2029</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. VISUAL RELEASE ROADMAP -->
+  <section id="roadmap">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Visual Release Roadmap</span>
+        <h2>From Song Material to Global Release</h2>
+        <p>Every Founder contribution goes directly into moving <em>&ldquo;Remember When We&rdquo;</em> through these six clear, real-world production and release stages.</p>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="step-card">
+          <div class="step-num"><span>Stage 01</span><span class="status-pill done">Completed</span></div>
+          <h3>Song Material &amp; Rights</h3>
+          <p>Original melody, chords, lyrics, arrangement, copyright registered &amp; ASCAP USA licensed.</p>
+        </div>
+
+        <div class="step-card active">
+          <div class="step-num"><span>Stage 02</span><span class="status-pill current">Current Focus</span></div>
+          <h3>Vocalist &amp; Recording</h3>
+          <p>Casting and recording a soulful professional human vocalist in studio to replace the temporary AI vocal placeholder.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num"><span>Stage 03</span><span class="status-pill">Next</span></div>
+          <h3>Mixing &amp; Mastering</h3>
+          <p>International streaming &amp; broadcast standard audio processing by experienced engineers.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num"><span>Stage 04</span><span class="status-pill">Planned</span></div>
+          <h3>Music Video, Reels &amp; Shorts</h3>
+          <p>Cinematic official music video, cover artwork, vertical 9:16 Reels, Shorts, and TikTok assets.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num"><span>Stage 05</span><span class="status-pill">Planned</span></div>
+          <h3>Global Release (TuneCore)</h3>
+          <p>Distribution to Spotify, Apple Music, YouTube Music with early Founder pre-save.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num"><span>Stage 06</span><span class="status-pill">Planned</span></div>
+          <h3>Google, Meta &amp; TikTok Ads</h3>
+          <p>Targeted promotional campaigns, playlist pitching, and PR to reach listeners worldwide.</p>
+        </div>
+      </div>
+
+      <div class="milestone-box">
+        <div class="milestone-top">
+          <div>
+            <strong class="serif" style="font-size: 1.25rem;">First Release Milestone: $5,000 USD</strong>
+            <div style="font-size: 0.88rem; color: var(--text-muted);">One-time funding goal dedicated purely to launching our first release. No recurring monthly subscriptions.</div>
+          </div>
+          <div style="color: var(--accent); font-weight: 600; font-size: 0.9rem;">Open for Founding Pledges</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THE CORE STORY -->
+  <section id="story">
+    <div class="container">
+      <div class="two-col">
+        <div class="prose">
+          <span class="eyebrow">The Core Story</span>
+          <h2 style="margin-bottom: 18px;">Welcome to the Rayya Universe</h2>
+          <p>
+            Over the past two decades, nearly <strong>100 original songs</strong> have been written and composed across different chapters of life&mdash;spanning <strong>Modern Pop, Soul, Hip-Hop, EDM, Dance, BritRock, and Grunge</strong>. Today, that lifelong catalog begins with a single song: <strong>&ldquo;Remember When We.&rdquo;</strong>
+          </p>
+          <p>
+            Written just weeks before the passing of a legendary musician, this song is a tribute to unwavering devotion&mdash;to a love that stands firm through addiction, illness, hardship, and time.
+          </p>
+          <p>
+            <strong>Transparent AI vocal placeholder note:</strong> The current demo uses AI vocals strictly as a temporary placeholder. The composition, lyrics, melody, and arrangement are 100% human-written and protected. Every official release will feature authentic human performances.
+          </p>
+          <p>
+            <em>Open Call for Vocalists:</em> If you have a husky, soulful voice suited for Modern Pop or Pop Rock&mdash;or know someone who belongs on this track&mdash;send a short intro and demo link to <a href="mailto:rayyasphere@gmail.com">rayyasphere@gmail.com</a>.
+          </p>
+        </div>
+
+        <div class="lyric-card">
+          <span class="lyric-label">Remember When We &bull; Lyric Glimpse</span>
+          <span class="lyric-label">[Verse 2]</span>
+          When I fell and couldn&rsquo;t stand<br>
+          You still held my trembling hand<br>
+          Though in pain, you chose to stand
+
+          <span class="lyric-label">[Pre-Chorus]</span>
+          When I lose my way you always say<br>
+          Don&rsquo;t walk away, stay with me tonight
+
+          <span class="lyric-label">[Chorus]</span>
+          I&rsquo;m finding you my heart for you<br>
+          Don&rsquo;t take my breath away<br>
+          Let us be true and stay
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FOUNDER 100 BENEFITS & PRIVILEGES -->
+  <section id="benefits">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Founder 100 Benefits &amp; Privileges</span>
+        <h2>Why Join as a Founding Partner?</h2>
+        <p>Every Founder&mdash;whether contributing honest creative feedback or financial backing&mdash;becomes part of the permanent foundation of RAYYA.</p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <h3>Permanent Name on the Wall</h3>
+          <p>Your name or chosen alias is etched permanently under <strong>#001&ndash;#100</strong> on the official <strong>rayyasphere.com</strong> website&mdash;marking that you were here before the first release reached the world.</p>
+        </div>
+
+        <div class="benefit-card">
+          <h3>Updates, Early Pre-Save &amp; Lounge Access</h3>
+          <p>First access to production updates, behind-the-scenes progress, exclusive lyric booklets, early pre-save links, plus private entry to the <strong>Founder 100 Lounge</strong> (Telegram discussion &amp; Google Drive Vault).</p>
+        </div>
+
+        <div class="benefit-card highlight">
+          <h3>50% Net Streaming Royalty Share (Until Dec 31, 2029)</h3>
+          <p><strong>50% of total net streaming royalties</strong> collected across all digital platforms via <strong>TuneCore</strong>&mdash;from the official release date through <strong>December 31, 2029</strong>&mdash;will be shared proportionally based on each Founder&rsquo;s share of the funding pool.</p>
+        </div>
+
+        <div class="benefit-card">
+          <h3>Future Live Show Privileges</h3>
+          <p>When The Shane / RAYYA performs live shows or showcases in the future, Founders receive special guest privileges&mdash;priority access, reserved seating/areas, or meet-and-greet invitations depending on event capacity.</p>
+        </div>
+      </div>
+
+      <div class="legal-note">
+        <strong>Legal &amp; Transparency Note:</strong> Payouts are calculated strictly from <strong>TuneCore</strong> net streaming revenue (after platform, distribution, and payment transfer fees), issued <strong>every 6 months or annually</strong> via <strong>PayPal, Payoneer, or local bank transfer</strong>, and documented via written confirmation per contributor. There is <strong>zero transfer of master recording or publishing copyright ownership</strong>&mdash;all compositions remain 100% owned by <strong>Vaza Yudha</strong> under <strong>RAYYA / ASCAP USA</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ONE-TIME FOUNDING CONTRIBUTIONS -->
+  <section id="contribute">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">One-Time Only &bull; No Monthly Fees</span>
+        <h2>One-Time Founding Contributions</h2>
+        <p>No recurring subscriptions&mdash;our sole focus is completing and launching our first official release. Contributions are confirmed manually via email with a written acknowledgment.</p>
+      </div>
+
+      <div class="tiers-grid">
+        <div class="tier-card">
+          <div>
+            <h3>Creative Founder</h3>
+            <div class="tier-price">$0</div>
+            <span class="tier-tag">Feedback &amp; Critique</span>
+            <ul>
+              <li>Honest song critique &amp; ideas</li>
+              <li>Permanent Wall of Founders slot</li>
+              <li>Telegram &amp; Google Drive Lounge</li>
+              <li>Updates &amp; early pre-save</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <h3>Seed Founder</h3>
+            <div class="tier-price">$10&ndash;$50</div>
+            <span class="tier-tag">One-Time Pledge</span>
+            <ul>
+              <li>All Creative Founder benefits</li>
+              <li>Proportional share of 50% TuneCore royalty pool (until Dec 31, 2029)</li>
+              <li>Written confirmation receipt</li>
+              <li>Future live show priority</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <h3>Core Founder</h3>
+            <div class="tier-price">$100&ndash;$500</div>
+            <span class="tier-tag">One-Time Pledge</span>
+            <ul>
+              <li>Directly accelerates studio vocal &amp; mixing stages</li>
+              <li>Larger proportional share of 50% TuneCore royalty pool</li>
+              <li>Written confirmation receipt</li>
+              <li>Priority live show privileges</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tier-card featured">
+          <div>
+            <h3>Executive Founder</h3>
+            <div class="tier-price">$1,000+</div>
+            <span class="tier-tag">One-Time Pledge</span>
+            <ul>
+              <li>Highest proportional share of 50% TuneCore royalty pool</li>
+              <li>Ceremonial Co-Executive Producer credit on release*</li>
+              <li>Co-Creative Partner certificate</li>
+              <li>VIP live show privilege &amp; direct line with Vaza Yudha</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top: 16px; font-size: 0.82rem; color: var(--text-muted);">
+        *The ceremonial Co-Executive Producer credit does not transfer copyright or commercial ownership. Payments are coordinated directly via PayPal, Payoneer, or local Indonesian bank transfer after confirmation.
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. THE WALL OF FOUNDERS & LOUNGE -->
+  <section id="founders">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Permanent Record</span>
+        <h2>The Wall of Founders (#001&ndash;#100)</h2>
+        <p>Only 100 permanent spots exist for the founding chapter of RAYYA. Click any open slot to pre-fill your note, or submit directly below.</p>
+      </div>
+
+      <div class="wall-grid" id="founderWall"></div>
+
+      <div class="lounge-box">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 8px;">Private Hub for Verified Founders</span>
+          <h3 style="font-size: 1.55rem; margin-bottom: 8px;">Founder 100 Lounge</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            Discuss demos directly with fellow Founders in our structured <strong>Telegram Topics</strong> group and access work-in-progress audio, lyric drafts, and artwork inside our <strong>Google Drive File Vault</strong>. Invite links are shared privately after confirmation.
+          </p>
+        </div>
+        <div class="lounge-actions">
+          <a href="#join" class="btn btn-primary">Open Telegram Discussion (Invite Only)</a>
+          <a href="#join" class="btn btn-outline">Open Google Drive Vault (Invite Only)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. JOIN FOUNDER 100 FORM -->
+  <section id="join">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Claim Your Spot</span>
+        <h2>Join Founder 100</h2>
+        <p>Submit your details below to open a pre-filled email to <strong>rayyasphere@gmail.com</strong>. We will reply personally with your slot number, Lounge invites, and manual payment confirmation if applicable.</p>
+      </div>
+
+      <form class="join-form" id="joinForm">
+        <div class="form-group">
+          <label for="name">Name / Alias (to be engraved on the Wall)</label>
+          <input type="text" id="name" required placeholder="e.g. Alex Mercer" />
+        </div>
+        <div class="form-group">
+          <label for="contact">Email or Social Handle</label>
+          <input type="text" id="contact" required placeholder="you@email.com or @handle" />
+        </div>
+        <div class="form-group">
+          <label for="contribution">Contribution Type</label>
+          <select id="contribution">
+            <option value="Creative Founder ($0 — Feedback & Critique)">Creative Founder ($0)</option>
+            <option value="Seed Founder ($10–$50 One-Time)">Seed Founder ($10&ndash;$50)</option>
+            <option value="Core Founder ($100–$500 One-Time)">Core Founder ($100&ndash;$500)</option>
+            <option value="Executive Founder ($1,000+ One-Time)">Executive Founder ($1,000+)</option>
+            <option value="Vocalist / Collaborator">Vocalist / Collaborator</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message (Optional)</label>
+          <textarea id="message" rows="4" placeholder="Share your honest thoughts on the song or how you'd like to collaborate..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Request via Email</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 9. FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="brand" style="margin-bottom: 12px;">RAYYA<span>.</span></div>
+      <p style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: var(--text);">
+        &ldquo;The world is loud. Let&rsquo;s create something quiet. Something honest. Something real.&rdquo;
+      </p>
+      <p style="margin-top: 8px;">&mdash; Vaza Yudha, Composer &amp; Initiator</p>
+      <div class="footer-links">
+        <a href="mailto:rayyasphere@gmail.com">rayyasphere@gmail.com</a>
+        <span>&bull;</span>
+        <span>All compositions human-written &amp; copyrighted (ASCAP USA)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Populate interactive 100-slot Wall of Founders (#001 - #100)
+    const wall = document.getElementById('founderWall');
+    const reservedSlots = {
+      1: 'Vaza Y.'
+    };
+
+    for (let i = 1; i <= 100; i++) {
+      const num = String(i).padStart(3, '0');
+      const div = document.createElement('div');
+      const isReserved = Boolean(reservedSlots[i]);
+      div.className = 'slot' + (isReserved ? ' reserved' : '');
+      div.innerHTML = `<span class="slot-num">#${num}</span>${isReserved ? reservedSlots[i] : 'Open'}`;
+
+      if (!isReserved) {
+        div.addEventListener('click', () => {
+          const msgField = document.getElementById('message');
+          const prefix = `Preferred Wall slot: #${num}\n`;
+          if (!msgField.value.includes(`#${num}`)) {
+            msgField.value = prefix + msgField.value;
+          }
+          document.getElementById('join').scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => document.getElementById('name').focus(), 450);
+        });
+      }
+
+      wall.appendChild(div);
+    }
+
+    // Pre-filled mailto handler (zero backend required)
+    document.getElementById('joinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const contribution = document.getElementById('contribution').value;
+      const message = document.getElementById('message').value.trim();
+
+      const subject = encodeURIComponent(`Founder 100 Application: ${name}`);
+      const body = encodeURIComponent(
+        `Hi Vaza Yudha,\n\n` +
+        `I would like to join RAYYA Founder 100.\n\n` +
+        `Name / Alias for Wall: ${name}\n` +
+        `Contact: ${contact}\n` +
+        `Contribution Type: ${contribution}\n\n` +
+        `Message:\n${message || '-'}\n\n` +
+        `Sent from rayyasphere.com`
+      );
+      window.location.href = `mailto:rayyasphere@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
