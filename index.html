@@ -169,6 +169,35 @@
       color: var(--text);
     }
 
+    .community-banner {
+      max-width: var(--max);
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+    .community-banner-inner {
+      background: linear-gradient(120deg, rgba(229,181,103,0.16) 0%, rgba(20,22,28,0.96) 55%, rgba(229,181,103,0.1) 100%);
+      border: 1px solid rgba(229,181,103,0.42);
+      border-radius: 16px;
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .community-banner-title {
+      font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .community-banner-sub {
+      color: var(--text);
+      font-size: 0.96rem;
+      max-width: 60ch;
+      margin-top: 4px;
+    }
+
     main { max-width: var(--max); margin: 0 auto; padding: 56px 20px; }
     section { margin-bottom: 64px; }
     h2 { font-size: 1.65rem; margin-bottom: 12px; }
@@ -304,26 +333,31 @@
       margin-bottom: 4px;
     }
 
-    /* Wall of Founders */
+    /* Wall of Founders (compact 100-slot matrix) */
     .wall-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 5px;
     }
     .slot {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.88rem;
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-size: 0.68rem;
+      line-height: 1.15;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .slot.funded {
-      border-color: rgba(229, 181, 103, 0.5);
+      border-color: rgba(229, 181, 103, 0.65);
       background: var(--accent-soft);
     }
-    .slot-id { color: var(--muted); font-size: 0.78rem; }
-    .slot-name { font-weight: 600; margin-top: 2px; }
-    .slot-tier { color: var(--accent); font-size: 0.8rem; }
+    .slot-id { color: var(--muted); font-size: 0.62rem; font-weight: 600; }
+    .slot-name { font-weight: 600; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .slot-tier { color: var(--accent); font-size: 0.58rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Join Form */
     .form-card {
@@ -371,17 +405,19 @@
     .royalty-sticker {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      padding: 10px 18px;
-      border-radius: 999px;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding: 18px 32px;
+      border-radius: 22px;
       background: linear-gradient(135deg, #e5b567 0%, #c88d32 100%);
       color: #111111;
-      font-weight: 800;
-      font-size: 0.92rem;
-      letter-spacing: 0.02em;
-      box-shadow: 0 8px 24px rgba(229, 181, 103, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-weight: 900;
+      font-size: clamp(1.65rem, 3.6vw, 2.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      box-shadow: 0 14px 36px rgba(229, 181, 103, 0.38);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      max-width: 100%;
     }
     .royalty-sticker-dot {
       width: 9px;
@@ -457,6 +493,16 @@
       </div>
     </div>
   </section>
+
+  <div class="community-banner" aria-label="Founder Community Banner">
+    <div class="community-banner-inner">
+      <div>
+        <div class="community-banner-title">This project is yours—built by you.</div>
+        <div class="community-banner-sub">Every chorus, studio session, and global release moves forward because 100 Founders choose to stand behind independent music.</div>
+      </div>
+      <a class="btn btn-primary" href="#join">Claim Your Seat</a>
+    </div>
+  </div>
 
   <main>
     <!-- Listen & Watch Section -->
@@ -590,7 +636,6 @@
           <label for="tier">Tier &amp; Contribution (USD)</label>
           <select id="tier" name="tier">
             <option value="Seed — $50 (Non-Royalty)">Seed — $50 (Wall &amp; Lounge)</option>
-            <option value="Core — $150 (Non-Royalty)">Core — $150 (Wall &amp; Lounge)</option>
             <option value="Executive — $500 (Non-Royalty)">Executive — $500 (Wall &amp; Lounge)</option>
             <option value="Royalty Partner — $1,000+">Royalty Partner — $1,000+ (Includes 2-Yr Royalty Share)</option>
           </select>
