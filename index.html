@@ -34,25 +34,28 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(12px);
-      background: rgba(12, 13, 16, 0.85);
+      background: rgba(12, 13, 16, 0.9);
       border-bottom: 1px solid var(--border);
     }
     .nav {
       max-width: var(--max);
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 16px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
     }
+    /* Rayya Sphere diperbesar 100% (dari 0.95rem menjadi 1.9rem) */
     .brand {
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      font-size: 0.95rem;
+      font-size: clamp(1.45rem, 3.2vw, 1.9rem);
       color: var(--accent);
       white-space: nowrap;
+      line-height: 1.1;
     }
     .nav-links {
       display: flex;
@@ -112,7 +115,6 @@
       max-width: 100%;
       height: auto;
       margin-bottom: 14px;
-      mix-blend-mode: screen;
       filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));
     }
     h1 {
@@ -129,13 +131,19 @@
     }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       padding: 12px 20px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 0.95rem;
       border: 1px solid var(--border);
       cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
     .btn-primary {
       background: var(--accent);
       color: #111;
@@ -150,6 +158,64 @@
     section { margin-bottom: 64px; }
     h2 { font-size: 1.65rem; margin-bottom: 12px; }
     .lead { color: var(--muted); max-width: 68ch; margin-bottom: 24px; }
+
+    /* Listen & Watch Section */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .platform-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .platform-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+    .platform-tag {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      background: radial-gradient(circle at center, rgba(229,181,103,0.12), rgba(20,22,28,0.95));
+    }
+    .video-placeholder strong { color: var(--text); font-size: 1.08rem; margin-bottom: 6px; }
 
     /* Highlight Banner on Benefits */
     .benefit-banner {
@@ -250,7 +316,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
-      max-width: 640px;
+      max-width: 680px;
     }
     .form-row { display: grid; gap: 12px; margin-bottom: 14px; }
     label { font-size: 0.88rem; color: var(--muted); }
@@ -262,6 +328,29 @@
       background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
+    }
+    .email-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .email-help {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(229, 181, 103, 0.08);
+      border: 1px solid rgba(229, 181, 103, 0.3);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .email-help strong { color: var(--text); }
+    .copy-feedback {
+      display: none;
+      margin-top: 10px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
     }
 
     footer {
@@ -278,6 +367,7 @@
     <nav class="nav">
       <a class="brand" href="#top">Rayya Sphere</a>
       <div class="nav-links">
+        <a href="#listen">Listen &amp; Watch</a>
         <a href="#story">Story</a>
         <a href="#benefits">Benefits</a>
         <a href="#roadmap">Roadmap</a>
@@ -288,7 +378,6 @@
   </header>
 
   <section class="hero" id="top">
-    <!-- Auto-fallback tries common filenames/extensions in your repo root -->
     <img
       id="hero-img"
       class="hero-photo"
@@ -300,7 +389,7 @@
       <img
         id="hero-logo-img"
         class="hero-logo"
-        src="logo-the-shane.jpg"
+        src="logo-the-shane.png"
         alt="The Shane"
       />
       <h1>Everything begins with the music.</h1>
@@ -309,13 +398,52 @@
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#join">Reserve a Founder Slot</a>
-        <a class="btn btn-ghost" href="#story">Read Our Story</a>
+        <a class="btn btn-ghost" href="#listen">Listen &amp; Watch Video</a>
       </div>
     </div>
   </section>
 
   <main>
-    <!-- 1. Story placed first before Roadmap -->
+    <!-- Listen & Watch Section -->
+    <section id="listen">
+      <h2>Listen &amp; Watch — "Remember When We"</h2>
+      <p class="lead">Stream the debut single by The Shane on your favorite platform or watch the official video clip below.</p>
+
+      <div class="platform-grid">
+        <!-- Ganti "#" di href dengan link asli lagu kamu saat sudah siap -->
+        <a class="platform-btn" href="https://open.spotify.com/album/198c3a3TavNcxPLHmfa6tp?si=gmsfliC1TJizEYHO4knJwQ&amp;utm_source=copy-link&amp;sci=spotify%3Acard-config%3A70gnBTioh5t3Qg1yy7mejU" target="_blank" rel="noopener">
+          <span>Spotify</span>
+          <span class="platform-tag">Listen &rarr;</span>
+        </a>
+        <a class="platform-btn" href="https://music.lnk.to/ITe6wt" target="_blank" rel="noopener">
+          <span>Apple Music</span>
+          <span class="platform-tag">Listen &rarr;</span>
+        </a>
+        <a class="platform-btn" href="https://music.youtube.com/playlist?list=PLWb6w5RbowrA&amp;si=8Mqisrlv_BCzcnCX&amp;drli=1" target="_blank" rel="noopener">
+          <span>YouTube Music</span>
+          <span class="platform-tag">Listen &rarr;</span>
+        </a>
+        <a class="platform-btn" href="https://music.amazon.com/tracks/B0HNT7J36M/?ref=dm_sh_w4aRsjWnJpFPbDism8v5xdjdY" target="_blank" rel="noopener">
+          <span>Amazon Music</span>
+          <span class="platform-tag">Listen &rarr;</span>
+        </a>
+      </div>
+
+      <div class="video-wrap" id="video-container">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="the-shane.jpg"
+          style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000;"
+        >
+          <source src="remember-when-we.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+    </section>
+
+    <!-- 1. Story -->
     <section id="story">
       <h2>The Story</h2>
       <p class="lead">
@@ -337,7 +465,7 @@
       </div>
     </section>
 
-    <!-- 2. Benefits with 100+ Original Works Banner + 2-Year Royalty Share -->
+    <!-- 2. Benefits -->
     <section id="benefits">
       <h2>Founder 100 Benefits</h2>
       <div class="benefit-banner">
@@ -356,13 +484,13 @@
           <p>Permanent listing on the Wall of Founders (#001–#100) for verified financial contributors only ($0 entries are excluded).</p>
         </div>
         <div class="card">
-          <h3>Founder 100 Lounge & Access</h3>
-          <p>Private Telegram Topics & Google Drive updates, early stems/mix notes, and live/listening privileges for The Shane's rollout.</p>
+          <h3>Founder 100 Lounge &amp; Access</h3>
+          <p>Private Telegram Topics &amp; Google Drive updates, early stems/mix notes, and live/listening privileges for The Shane's rollout.</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. Roadmap after Story & Benefits -->
+    <!-- 3. Roadmap -->
     <section id="roadmap">
       <h2>6-Step Release Roadmap</h2>
       <p class="lead">Target milestone: $5,000 for studio production (human vocal recording, mixing, mastering) and targeted global promotion.</p>
@@ -378,23 +506,23 @@
       </div>
 
       <div class="roadmap">
-        <div class="card"><div class="step-num">STEP 01</div><h3>Demo & Arrangement</h3><p>Core composition and demo blueprint locked.</p></div>
+        <div class="card"><div class="step-num">STEP 01</div><h3>Demo &amp; Arrangement</h3><p>Core composition and demo blueprint locked.</p></div>
         <div class="card"><div class="step-num">STEP 02</div><h3>Founder 100 Circle</h3><p>Manual one-time backing toward $5,000.</p></div>
-        <div class="card"><div class="step-num">STEP 03</div><h3>Human Vocal Session</h3><p>Lead & backing vocals recorded in studio.</p></div>
-        <div class="card"><div class="step-num">STEP 04</div><h3>Mix & Master</h3><p>Final sonic polish for streaming standards.</p></div>
-        <div class="card"><div class="step-num">STEP 05</div><h3>TuneCore Global Drop</h3><p>Worldwide DSP release & 2-year royalty tracking.</p></div>
+        <div class="card"><div class="step-num">STEP 03</div><h3>Human Vocal Session</h3><p>Lead &amp; backing vocals recorded in studio.</p></div>
+        <div class="card"><div class="step-num">STEP 04</div><h3>Mix &amp; Master</h3><p>Final sonic polish for streaming standards.</p></div>
+        <div class="card"><div class="step-num">STEP 05</div><h3>TuneCore Global Drop</h3><p>Worldwide DSP release &amp; 2-year royalty tracking.</p></div>
         <div class="card"><div class="step-num">STEP 06</div><h3>Catalog Expansion</h3><p>Scaling toward 100+ cross-genre original works.</p></div>
       </div>
     </section>
 
-    <!-- 4. Wall of Founders (100 slots displayed; $0 strictly excluded) -->
+    <!-- 4. Wall of Founders -->
     <section id="wall">
       <h2>Wall of Founders</h2>
       <p class="lead">100 permanent partner slots (#001–#100). Only confirmed financial Founders (amount greater than $0) are credited here. Royalty share requires $1,000+.</p>
       <div class="wall-grid" id="wall-grid"></div>
     </section>
 
-    <!-- 5. Manual Reservation -->
+    <!-- 5. Manual Reservation (Fixed Email & Gmail Web Fallback) -->
     <section id="join">
       <h2>Join Founder 100</h2>
       <p class="lead">Submit your pledge details to receive manual confirmation instructions from Rayya Sphere.</p>
@@ -404,11 +532,11 @@
           <input id="name" name="name" required placeholder="Your name or display handle" />
         </div>
         <div class="form-row">
-          <label for="tier">Tier & Contribution (USD)</label>
+          <label for="tier">Tier &amp; Contribution (USD)</label>
           <select id="tier" name="tier">
-            <option value="Seed — $50 (Non-Royalty)">Seed — $50 (Wall & Lounge)</option>
-            <option value="Core — $150 (Non-Royalty)">Core — $150 (Wall & Lounge)</option>
-            <option value="Executive — $500 (Non-Royalty)">Executive — $500 (Wall & Lounge)</option>
+            <option value="Seed — $50 (Non-Royalty)">Seed — $50 (Wall &amp; Lounge)</option>
+            <option value="Core — $150 (Non-Royalty)">Core — $150 (Wall &amp; Lounge)</option>
+            <option value="Executive — $500 (Non-Royalty)">Executive — $500 (Wall &amp; Lounge)</option>
             <option value="Royalty Partner — $1,000+">Royalty Partner — $1,000+ (Includes 2-Yr Royalty Share)</option>
           </select>
         </div>
@@ -416,7 +544,18 @@
           <label for="note">Note (optional)</label>
           <textarea id="note" name="note" rows="3" placeholder="Preferred credit name or message for The Shane"></textarea>
         </div>
-        <button class="btn btn-primary" type="submit">Send Pledge via Email</button>
+
+        <div class="email-actions">
+          <button class="btn btn-primary" type="submit">Send via Gmail (Web)</button>
+          <button class="btn btn-ghost" type="button" id="btn-mailto">Open Email App</button>
+          <button class="btn btn-ghost" type="button" id="btn-copy">Copy Message</button>
+        </div>
+
+        <div class="copy-feedback" id="copy-feedback">Message copied! You can paste and send it to rayyasphere@gmail.com.</div>
+
+        <div class="email-help">
+          Direct email: <strong>rayyasphere@gmail.com</strong> — If your device does not have a default mail app configured, click <strong>Send via Gmail (Web)</strong> or <strong>Copy Message</strong>.
+        </div>
       </form>
     </section>
   </main>
@@ -453,8 +592,8 @@
     (function setupLogoFallback() {
       const logo = document.getElementById("hero-logo-img");
       const candidates = [
-        "logo-the-shane.jpg",
         "logo-the-shane.png",
+        "logo-the-shane.jpg",
         "logo-the-shane.jpeg",
         "Logo The Shane 3.jpg",
         "Logo-The-Shane.jpg"
@@ -472,11 +611,7 @@
     const GOAL_USD = 5000;
     const ROYALTY_MIN_USD = 1000;
 
-    // Only Founders with paid === true and amount > 0 enter the Wall of Founders.
-    // Royalty share (50% Net TuneCore, 2 years) applies strictly to amount >= 1000.
-    const confirmedFounders = [
-      // Example: { slot: 1, name: "Partner Name", tier: "Royalty Partner", amount: 1000, paid: true },
-    ];
+    const confirmedFounders = [];
 
     const validFounders = confirmedFounders.filter(
       (f) => f && f.paid === true && Number(f.amount) > 0 && String(f.name || "").trim() !== ""
@@ -529,16 +664,59 @@
     }
     wallEl.innerHTML = slotsHtml.join("");
 
-    document.getElementById("founder-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("name").value.trim();
+    // Pledge Email Helpers (Fixed for browser without default Mail app)
+    const TO_EMAIL = "rayyasphere@gmail.com";
+
+    function buildPledgeData() {
+      const name = document.getElementById("name").value.trim() || "Founder";
       const tier = document.getElementById("tier").value;
       const note = document.getElementById("note").value.trim();
-      const subject = encodeURIComponent(`Rayya Sphere Founder 100 Pledge — ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nTier: ${tier}\nProject: The Shane — "Remember When We"\nNote: ${note}`
-      );
-      window.location.href = `mailto:rayyasphere@gmail.com?subject=${subject}&body=${body}`;
+      const subject = `Rayya Sphere Founder 100 Pledge — ${name}`;
+      const body =
+        `Name: ${name}
+Tier: ${tier}
+Project: The Shane — "Remember When We"
+Note: ${note || "-"}`;
+      return { subject, body };
+    }
+
+    // 1. Default button: Open Gmail Web compose directly in a new tab
+    document.getElementById("founder-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const { subject, body } = buildPledgeData();
+      const gmailUrl =
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TO_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(gmailUrl, "_blank", "noopener");
+    });
+
+    // 2. Alternative: Native mailto app
+    document.getElementById("btn-mailto").addEventListener("click", () => {
+      const { subject, body } = buildPledgeData();
+      const mailtoUrl =
+        `mailto:${TO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoUrl;
+    });
+
+    // 3. Alternative: Copy pledge message to clipboard
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      const { subject, body } = buildPledgeData();
+      const fullText = `To: ${TO_EMAIL}
+Subject: ${subject}
+
+${body}`;
+      try {
+        await navigator.clipboard.writeText(fullText);
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = fullText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const fb = document.getElementById("copy-feedback");
+      fb.style.display = "block";
+      setTimeout(() => { fb.style.display = "none"; }, 4500);
     });
   </script>
 </body>
