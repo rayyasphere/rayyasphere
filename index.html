@@ -74,12 +74,26 @@
     }
     .nav-links {
       display: flex;
-      gap: 18px;
-      font-size: 0.9rem;
+      gap: 8px;
+      font-size: 0.88rem;
       color: var(--muted);
       flex-wrap: wrap;
+      align-items: center;
     }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 500;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .nav-links a:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
 
     /* Hero with The Shane main visual */
     .hero {
@@ -405,14 +419,14 @@
     .royalty-sticker {
       display: inline-flex;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 22px;
-      padding: 18px 32px;
-      border-radius: 22px;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 14px 24px;
+      border-radius: 18px;
       background: linear-gradient(135deg, #e5b567 0%, #c88d32 100%);
       color: #111111;
       font-weight: 900;
-      font-size: clamp(1.65rem, 3.6vw, 2.75rem);
+      font-size: clamp(1.24rem, 2.7vw, 2.06rem);
       line-height: 1.08;
       letter-spacing: -0.01em;
       box-shadow: 0 14px 36px rgba(229, 181, 103, 0.38);
