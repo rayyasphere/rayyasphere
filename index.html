@@ -48,6 +48,12 @@
       flex-wrap: wrap;
     }
     /* Rayya Sphere diperbesar 100% (dari 0.95rem menjadi 1.9rem) */
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-decoration: none;
+    }
     .brand {
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -55,6 +61,15 @@
       font-size: clamp(1.45rem, 3.2vw, 1.9rem);
       color: var(--accent);
       white-space: nowrap;
+      line-height: 1.05;
+    }
+    .brand-sub {
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.92;
       line-height: 1.1;
     }
     .nav-links {
@@ -353,6 +368,39 @@
       font-weight: 600;
     }
 
+    .royalty-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e5b567 0%, #c88d32 100%);
+      color: #111111;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 24px rgba(229, 181, 103, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .royalty-sticker-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #111111;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .slot.clickable {
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .slot.clickable:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      transform: translateY(-2px);
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 20px;
@@ -365,7 +413,10 @@
 <body>
   <header>
     <nav class="nav">
-      <a class="brand" href="#top">Rayya Sphere</a>
+      <a class="brand-wrap" href="#top">
+        <span class="brand">Rayya Sphere</span>
+        <span class="brand-sub">music label</span>
+      </a>
       <div class="nav-links">
         <a href="#listen">Listen &amp; Watch</a>
         <a href="#story">Story</a>
@@ -392,9 +443,13 @@
         src="logo-the-shane.png"
         alt="The Shane"
       />
-      <h1>Everything begins with the music.</h1>
+      <div class="royalty-sticker">
+        <span class="royalty-sticker-dot"></span>
+        <span>50% Royalty Sharing for 2 Years</span>
+      </div>
+      <h1>Building Timeless Music. Together</h1>
       <p class="hero-sub">
-        Rayya Sphere is an indie music label. Everything begins with the music. We are gathering Founder 100—100 permanent partners—to bring our debut single “Remember When We” from demo to full human-vocal global release.
+        Rayya Sphere is an indie music label. Building Timeless Music. Together. We are gathering Founder 100—100 permanent partners—to bring our debut single “Remember When We” from demo to full human-vocal global release.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#join">Reserve a Founder Slot</a>
@@ -407,7 +462,7 @@
     <!-- Listen & Watch Section -->
     <section id="listen">
       <h2>Listen &amp; Watch — "Remember When We"</h2>
-      <p class="lead">Stream the debut single by The Shane on your favorite platform or watch the official video clip below.</p>
+      <p class="lead">Stream the debut single by The Shane on your favorite platform or watch the short video clip below.</p>
 
       <div class="platform-grid">
         <!-- Ganti "#" di href dengan link asli lagu kamu saat sudah siap -->
@@ -447,7 +502,7 @@
     <section id="story">
       <h2>The Story</h2>
       <p class="lead">
-        Rayya Sphere is an indie music label. Everything begins with the music. We are gathering Founder 100—100 permanent partners—to bring our debut single “Remember When We” from demo to full human-vocal global release.
+        Rayya Sphere is an indie music label. Building Timeless Music. Together. We are gathering Founder 100—100 permanent partners—to bring our debut single “Remember When We” from demo to full human-vocal global release.
       </p>
       <div class="grid-3">
         <div class="card">
@@ -653,16 +708,40 @@
           </div>
         `);
       } else {
+        const slotLabel = `#${String(i).padStart(3, "0")}`;
         slotsHtml.push(`
-          <div class="slot">
-            <div class="slot-id">#${String(i).padStart(3, "0")}</div>
+          <div class="slot clickable" data-slot="${slotLabel}" role="button" tabindex="0" title="Click to reserve slot ${slotLabel}">
+            <div class="slot-id">${slotLabel}</div>
             <div class="slot-name">Open Slot</div>
-            <div class="slot-tier">Verified &gt; $0 only</div>
+            <div class="slot-tier">Click to reserve &rarr;</div>
           </div>
         `);
       }
     }
     wallEl.innerHTML = slotsHtml.join("");
+
+    // Make open slots clickable to jump to Join form and pre-fill slot number
+    wallEl.querySelectorAll(".slot.clickable").forEach((el) => {
+      const goToJoin = () => {
+        const slotNum = el.getAttribute("data-slot");
+        const noteEl = document.getElementById("note");
+        const nameEl = document.getElementById("name");
+        if (noteEl) {
+          noteEl.value = `Preferred Wall of Founders slot: ${slotNum}`;
+        }
+        document.getElementById("join").scrollIntoView({ behavior: "smooth" });
+        if (nameEl) {
+          setTimeout(() => nameEl.focus({ preventScroll: true }), 450);
+        }
+      };
+      el.addEventListener("click", goToJoin);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          goToJoin();
+        }
+      });
+    });
 
     // Pledge Email Helpers (Fixed for browser without default Mail app)
     const TO_EMAIL = "rayyasphere@gmail.com";
